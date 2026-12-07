@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PurrSync — Duo Discord Lanyard</title>
+    <meta
+      name="description"
+      content="A clean plain-background space with an animated cat GIF and live two-person Discord Lanyard presence cards."
+    />
+    <meta property="og:title" content="PurrSync — Duo Discord Lanyard" />
+    <meta
+      property="og:description"
+      content="A clean plain-background space with an animated cat GIF and live two-person Discord Lanyard presence cards."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Full-HD Animated Cat Background -->
+      <img
+        id="bg-gif"
+        src="./assets/aistudio/29530d090eae46028ee5b311ebdc86db-enhanced_f842dca9.gif"
+        alt=""
+        aria-hidden="true"
+        referrerpolicy="no-referrer"
+        class="bg-media"
+      />
+      <div aria-hidden="true" class="bg-overlay"></div>
+
+      <!-- Two Permanent Discord Lanyard Cards + Love Envelope -->
+      <main id="cards-container" class="cards-grid"></main>
+
+      <!-- Pop-up Love Letter Paper Modal -->
+      <div
+        id="letter-modal"
+        class="letter-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-greeting"
+        aria-hidden="true"
+      >
+        <div id="letter-backdrop" class="letter-backdrop"></div>
+        <article class="letter-paper">
+          <button
+            id="letter-close-btn"
+            type="button"
+            aria-label="Close letter"
+            title="Close letter"
+            class="letter-close-btn"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon-md"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+
+          <div class="letter-seal-header" aria-hidden="true">
+            <span class="letter-header-line"></span>
+            <span class="letter-header-heart">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="icon-md">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+            </span>
+            <span class="letter-header-line"></span>
+          </div>
+
+          <p class="letter-tag">A little note for you</p>
+          <h2 id="letter-greeting" class="letter-greeting">My dearest kissie,</h2>
+
+          <div class="letter-body">
+            <p>
+              Every single day with you feels lighter, warmer, and happier than I ever thought
+              possible. Even the quietest moments, just hanging out together, listening to music, or
+              talking late into the night, mean the absolute world to me.
+            </p>
+            <p>
+              You are my comfort, my favorite smile, and the person I always look forward to seeing
+              first and last every day. No matter how stressful or tiring things get, just knowing
+              I have you makes everything feel okay.
+            </p>
+            <p>
+              Thank you for being so wonderfully you and for letting me love you. I love you more
+              than words on this little paper could ever hold, today, tomorrow, and always.
+            </p>
+          </div>
+
+          <div class="letter-signature-wrap">
+            <p class="letter-closing">Forever &amp; always yours,</p>
+            <p class="letter-signature">vanish &#9829;</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Hidden YouTube IFrame Host -->
+      <div aria-hidden="true" class="yt-hidden-host">
+        <div id="yt-player-host"></div>
+      </div>
+
+      <!-- Floating Music Player -->
+      <aside aria-label="Background music player" class="music-player">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          disabled
+          aria-label="Play music"
+          title="Play from 1:30"
+          class="music-play-btn"
+        >
+          <span id="music-toggle-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="music-meta">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="music-note-icon"
+          >
+            <circle cx="8" cy="18" r="4" />
+            <path d="M12 18V2l7 4" />
+          </svg>
+          <div class="music-text">
+            <p class="music-title">Adie - Tahanan</p>
+            <p id="music-time" class="music-time font-mono-tabular">01:30</p>
+          </div>
+        </div>
+
+        <div class="music-actions">
+          <button
+            id="music-restart-btn"
+            type="button"
+            disabled
+            title="Jump to 1:30"
+            aria-label="Restart song at 1:30"
+            class="music-icon-btn"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon-sm"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+
+          <button
+            id="music-mute-btn"
+            type="button"
+            disabled
+            title="Mute"
+            aria-label="Mute music"
+            class="music-icon-btn"
+          >
+            <span id="music-mute-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
